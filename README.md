@@ -1,59 +1,357 @@
-# 🍽️ ক্যাম্পাস ক্যান্টিন — Campus Canteen Management System
+# 🍽️ CanteenCampus — Campus Canteen Management System
 
-আগাম অর্ডার ও টোকেনভিত্তিক ক্যান্টিন ব্যবস্থাপনা সিস্টেম — **PHP + MySQL (XAMPP)**
-শিক্ষার্থী লগইন করে অর্ডার করে টোকেন পায়, অ্যাডমিন অবস্থা ও পেমেন্ট সামলায়, স্টক নিজে নিজে কমে।
+A web-based **Campus Canteen Management System** built with PHP and MySQL. It helps manage food menus, student orders, payments, inventory, and canteen operations through a simple interface.
 
-**চালান:** XAMPP-এ Apache + MySQL চালু করে ব্রাউজারে `http://localhost/canteen-dbms-lab`
+---
 
-## প্রথমবার সেটআপ (অবশ্যই পড়ুন)
-1. phpMyAdmin → Import → `database.sql` (নতুন হলে) অথবা পুরনো ডেটাবেজে `migration_v2.sql`, `migration_v3.sql`, `migration_v4.sql` ক্রমানুযায়ী Import করুন।
-2. `http://localhost/canteen-dbms-lab/setup.php` — প্রথম অ্যাডমিন তৈরি করুন (শুধু একবার)।
-3. **`setup.php` ফাইলটি মুছে ফেলুন**, তারপর `login.php` থেকে লগইন করুন।
-4. শিক্ষার্থীরা `register.php` থেকে নিজের অ্যাকাউন্ট খুলবে।
+## 📌 Project Overview
 
-বিস্তারিত: `INSTALLATION_GUIDE.md`
+CanteenCampus is designed to simplify daily campus canteen operations. Students can browse food items, place orders, and track their order status. Administrators can manage food items, customers, orders, payments, inventory, and reports.
 
-## প্রধান সুবিধা
-- **অ্যাকাউন্ট:** অ্যাডমিন ও শিক্ষার্থী লগইন, হ্যাশ করা পাসওয়ার্ড, সেশন টাইমআউট, রোল অনুযায়ী পেজ সুরক্ষা
-- **মেনু:** খাবার যোগ/এডিট/মোছা, ছবি আপলোড (MIME যাচাইসহ), ক্যাটাগরি, স্টক, ক্যালরি ও উপকারিতা, খোঁজা/ছাঁটাই/সাজানো, পেজিনেশন
-- **অর্ডার:** একাধিক আইটেম, লাইভ মোট, প্রতিদিন নতুন টোকেন (TK-001...), ধাপে ধাপে অবস্থা (Pending→Confirmed→Preparing→Ready→Delivered), বাতিলে স্টক ফেরত
-- **পেমেন্ট:** ক্যাশ/বিকাশ/নগদ/কার্ড, আংশিক পেমেন্ট, বাকি হিসাব, বেশি নেওয়া আটকানো (PHP + DB trigger), রিফান্ড, ইতিহাস
-- **ইনভেন্টরি:** স্টক দেখা/বাড়ানো, কম স্টক সতর্কতা, পরিবর্তনের লগ
-- **রিপোর্ট:** আজ/৭ দিন/মাস/বছর/কাস্টম রেঞ্জ, সেরা বিক্রি, সক্রিয় কাস্টমার, CSV ডাউনলোড, ছাপা
-- **রসিদ:** ডেটাবেজ থেকে আসল রসিদ, ছাপা যায়
-- **ভাষা:** বাংলা ⇄ English বোতাম (সব লেখা দুই ভাষায়)
+### Main Features
 
-## ফাইল পরিচিতি
-| ফাইল | কাজ |
+- Student and Admin Login
+- Student Registration
+- Food Menu and Category Management
+- Multi-Item Ordering
+- Automatic Daily Order Tokens (e.g. TK-001)
+- Order Status Management
+- Payment Management
+- Cash, bKash, Nagad, and Card Payment Options
+- Partial Payment and Refund Support
+- Inventory and Stock Management
+- Sales and Business Reports
+- Receipt Generation
+- Bengali and English Language Support
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
 |---|---|
-| `config.php` | সেশন, ভাষা, CSRF ও অথ হেল্পার, ডেটাবেজ সংযোগ |
-| `header.php` / `footer.php` | সাইডবার নেভিগেশন (রোল অনুযায়ী), ডার্ক মোড |
-| `login.php` `register.php` `setup.php` `logout.php` `profile.php` | অ্যাকাউন্ট ব্যবস্থা |
-| `index.php` | ড্যাশবোর্ড (অ্যাডমিন: পুরো হিসাব, শিক্ষার্থী: নিজের) |
-| `items.php` `categories.php` | মেনু ও ক্যাটাগরি ব্যবস্থাপনা |
-| `customers.php` | কাস্টমার (অ্যাডমিন) |
-| `order_create.php` `orders.php` `receipt.php` | অর্ডার, ট্র্যাকিং, রসিদ |
-| `payments.php` | পেমেন্ট ও রিফান্ড |
-| `inventory.php` `reports.php` | স্টক ও রিপোর্ট |
-| `guide.php` | ব্যবহারের গাইড (বাংলা/English) |
-| `database.sql` + `migration_*.sql` | ডেটাবেজ (টেবিল, ভিউ, ট্রিগার, প্রসিডিউর) |
+| PHP | Backend development |
+| MySQL / MariaDB | Database management |
+| HTML5 | Web page structure |
+| CSS3 | Styling and layout |
+| JavaScript | Client-side interaction |
+| Bootstrap | Responsive UI components |
+| XAMPP | Local development environment |
+| Visual Studio Code | Code editor |
+| phpMyAdmin | Database management |
 
-## ডকুমেন্টেশন
-- `DATABASE_DOCUMENTATION.md` — টেবিল, রিলেশনশিপ, ভিউ, ট্রিগার, প্রসিডিউর, SQL উদাহরণ
-- `ER_DIAGRAM.md` — Mermaid ER ডায়াগ্রাম
-- `AUDIT_REPORT.md` — অডিটের ফলাফল (কী কী সমস্যা পাওয়া গিয়েছিল)
-- `TESTING_REPORT.md` — আসলে চালানো পরীক্ষার রিপোর্ট
-- `INSTALLATION_GUIDE.md` · `PROJECT_FEATURES.md` · `SECURITY_NOTES.md`
+---
 
-## ভাইভার জন্য মূল পয়েন্ট
-- অর্ডার তৈরি = Transaction (স্টক লক → টোকেন → অর্ডার → আইটেম → স্টক লগ → COMMIT)
-- টোকেন প্রতিদিন রিসেট হয় (`daily_token_counter` টেবিল), একই দিনে ডুপ্লিকেট টোকেন UNIQUE আটকায়
-- স্টক কাটা/ফেরত শুধু PHP ট্রানজ্যাকশনে — ট্রিগার শুধু পেমেন্ট যাচাই করে (ডাবল কাজ নেই)
-- বাতিল অর্ডারের টাকা আয়ের হিসাবে ধরা হয় না; পেমেন্ট − রিফান্ড = প্রকৃত সংগ্রহ
-- সব ইনপুট prepared statement দিয়ে যায়, সেশন থেকে পরিচয় নেওয়া হয় (ব্রাউজারের customer_id বিশ্বাস করা হয় না)
+## 📋 Requirements
 
-## ব্যাকআপ
-কোড ফোল্ডার কপি করুন + phpMyAdmin Export অথবা:
+Install the following software before running the project:
+
+1. [XAMPP](https://www.apachefriends.org/)
+2. [Visual Studio Code](https://code.visualstudio.com/)
+3. [Git](https://git-scm.com/)
+4. A modern web browser (Chrome, Firefox, or Edge)
+
+Make sure PHP and MySQL are available through your XAMPP installation.
+
+---
+
+## 📥 Installation Guide
+
+### Step 1: Clone the GitHub Repository
+
+Open PowerShell or VS Code Terminal and run:
+
+```powershell
+cd F:\
+git clone https://github.com/SayemSamir/CanteenCampus.git
+cd .\CanteenCampus
+```
+
+### Step 2: Open the Project in VS Code
+
+```powershell
+code .
+```
+
+If the `code` command is not recognized, open VS Code manually and select:
+
+**File → Open Folder → CanteenCampus**
+
+### Step 3: Start MySQL
+
+1. Open XAMPP Control Panel.
+2. Start **MySQL**.
+3. Wait until MySQL shows as running.
+
+You do not need to start Apache when using the PHP built-in development server in Step 6.
+
+### Step 4: Create the Database
+
+1. Open your browser.
+2. Visit:
+
+   `http://localhost/phpmyadmin`
+
+3. Select the **Import** tab.
+4. Choose the project's `database.sql` file.
+5. Click **Import** or **Go**.
+
+The SQL file creates the `canteen_db` database and its initial tables and data.
+
+> ⚠️ **Important:** `database.sql` is intended for a fresh installation. It contains database/table creation and drop statements. Do not import it into an existing database without taking a backup first.
+
+### Step 5: Configure Database Connection
+
+Open `config.php` in VS Code.
+
+The default local XAMPP configuration is:
+
+```php
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "canteen_db";
+```
+
+If your MySQL username, password, or database name is different, update these values accordingly.
+
+### Step 6: Run the Project Using VS Code Terminal
+
+Open the VS Code terminal:
+
+**Terminal → New Terminal**
+
+Run this command:
+
+```powershell
+& "C:\xampp\php\php.exe" -S localhost:8000 -t "F:\CanteenCampus"
+```
+
+> **Important:** Replace `F:\CanteenCampus` with the actual location of your cloned project folder if you saved it somewhere else.
+
+Wait until the terminal displays a message similar to:
+
+```text
+PHP Development Server started
+```
+
+Now open your browser and visit:
+
+**Login Page:**
+
+`http://localhost:8000/login.php`
+
+The PHP built-in server is intended for local development and testing, not production hosting.
+
+To stop the server, press:
+
+```text
+Ctrl + C
+```
+
+### Alternative: Run Through XAMPP Apache
+
+If you prefer Apache:
+
+1. Copy the project folder into:
+
+   `C:\xampp\htdocs\CanteenCampus`
+
+2. Start Apache and MySQL from XAMPP Control Panel.
+3. Open:
+
+   `http://localhost/CanteenCampus/login.php`
+
+---
+
+## 👤 Initial Admin Setup
+
+For a fresh database installation:
+
+1. Start the project.
+2. Open:
+
+   `http://localhost:8000/setup.php`
+
+3. Follow the setup page to create the first administrator account.
+4. After successful setup, **delete `setup.php`** from the project directory.
+5. Visit the login page and sign in with the administrator account you created.
+
+Students can create their accounts through:
+
+`http://localhost:8000/register.php`
+
+---
+
+## 🔄 Updating an Existing Database
+
+If you already have an older version of the database:
+
+1. Back up your existing database first.
+2. Do not import the fresh-install `database.sql` over your existing data.
+3. Follow the project's `INSTALLATION_GUIDE.md`.
+4. Apply only the migrations that have not already been applied.
+
+The documented migration sequence is:
+
+1. `migration_v2.sql`
+2. `migration_v3.sql`
+3. `repair_bangla.sql` — only if Bengali text is corrupted.
+4. `migration_v4.sql`
+
+Skip migrations that have already been applied.
+
+---
+
+## 📁 Project Structure
+
+```text
+CanteenCampus/
+│
+├── config.php
+├── database.sql
+├── setup.php
+├── login.php
+├── register.php
+├── logout.php
+├── profile.php
+│
+├── index.php
+├── items.php
+├── categories.php
+├── customers.php
+│
+├── order_create.php
+├── orders.php
+├── receipt.php
+├── payments.php
+│
+├── inventory.php
+├── reports.php
+│
+├── header.php
+├── footer.php
+│
+├── INSTALLATION_GUIDE.md
+├── DATABASE_DOCUMENTATION.md
+├── ER_DIAGRAM.md
+├── PROJECT_FEATURES.md
+├── TESTING_REPORT.md
+├── AUDIT_REPORT.md
+├── SECURITY_NOTES.md
+│
+└── README.md
+```
+
+*Note: The structure above highlights the main project files. Other supporting files and assets may also exist in the repository.*
+
+---
+
+## 🛒 Order Management Workflow
+
+The general order workflow is:
+
+```text
+Student Login
+     |
+     v
+Browse Food Menu
+     |
+     v
+Select Food Items
+     |
+     v
+Place Order
+     |
+     v
+Generate Daily Token
+     |
+     v
+Pending
+     |
+     v
+Confirmed
+     |
+     v
+Preparing
+     |
+     v
+Ready
+     |
+     v
+Delivered
+```
+
+---
+
+## 🗄️ Database and Transaction Handling
+
+The project uses MySQL/MariaDB for storing application data.
+
+Important documented database operations include:
+
+- Order creation and order-item storage
+- Daily order token generation
+- Inventory and stock tracking
+- Payment records
+- Inventory transaction logs
+- Reports and database views/procedures
+
+The documented order transaction sequence includes stock locking, token generation, order creation, order-item insertion, inventory logging, and transaction commit.
+
+---
+
+## 💾 Database Backup
+
+To back up the database using XAMPP's MySQL tools, run this PowerShell command:
+
 ```powershell
 & "C:\xampp\mysql\bin\mysqldump.exe" -u root canteen_db --result-file="canteen_db.sql"
 ```
+
+If your MySQL root account has a password, use the appropriate authentication options.
+
+---
+
+## 🔐 Security Notes
+
+- Keep database credentials private.
+- Do not publish real passwords or API keys.
+- Do not leave `setup.php` accessible after initial administrator setup.
+- Use prepared statements for database operations.
+- Back up the database before running migrations.
+- Review `SECURITY_NOTES.md` before deployment.
+
+---
+
+## 📚 Documentation
+
+Additional project documentation:
+
+- `INSTALLATION_GUIDE.md` — Installation and database migration instructions
+- `DATABASE_DOCUMENTATION.md` — Database documentation
+- `ER_DIAGRAM.md` — Entity Relationship Diagram
+- `PROJECT_FEATURES.md` — Project features
+- `TESTING_REPORT.md` — Testing documentation
+- `AUDIT_REPORT.md` — Project audit information
+- `SECURITY_NOTES.md` — Security-related notes
+
+---
+
+## 👨‍💻 Developer
+
+**Project:** CanteenCampus — Campus Canteen Management System
+
+**GitHub:** [SayemSamir](https://github.com/SayemSamir)
+
+**Repository:** [CanteenCampus](https://github.com/SayemSamir/CanteenCampus)
+
+---
+
+## 📄 License
+
+This project is developed for academic and educational purposes. Contact the repository owner for permission before redistributing or using it commercially.
+
+---
+
+**CanteenCampus — Making Campus Canteen Management Easier.** 🍽️
