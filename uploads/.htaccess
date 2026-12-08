@@ -1,0 +1,5 @@
+# Uploads: scripts must never execute here, images only
+<FilesMatch "\.(php|phtml|php5|phar|cgi|pl|asp|aspx|shtml)$">
+    Require all denied
+</FilesMatch>
+Options -ExecCGI

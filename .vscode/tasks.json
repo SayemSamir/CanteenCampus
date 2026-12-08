@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Canteen (PHP Server)",
+      "type": "shell",
+      "command": "C:\\xampp\\php\\php.exe",
+      "args": ["-S", "localhost:8000", "-t", "${workspaceFolder}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "php-server",
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "beginsPattern": "PHP [0-9.]+ Development Server",
+          "endsPattern": "started|Listening"
+        }
+      }
+    }
+  ]
+}
