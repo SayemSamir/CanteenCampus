@@ -3,7 +3,13 @@
 A web-based **Campus Canteen Management System** built with PHP and MySQL. It helps manage food menus, student orders, payments, inventory, and canteen operations through a simple interface.
 
 ---
+## 🏠 Homepage Preview
 
+<p align="center">
+  <img src="screenshots/Home deshboard.png" alt="CanteenCampus Homepage" width="100%">
+</p>
+
+[⬆ Back to Top](#-canteencampus--campus-canteen-management-system)
 ## 📌 Project Overview
 
 CanteenCampus is designed to simplify daily campus canteen operations. Students can browse food items, place orders, and track their order status. Administrators can manage food items, customers, orders, payments, inventory, and reports.
